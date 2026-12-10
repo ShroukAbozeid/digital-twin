@@ -136,19 +136,21 @@ footer, .built-with, .show-api, .api-docs {
   box-shadow: none !important;
 }
 
-.chatbot > .block-label,
-.chatbot > label,
-.chatbot .label-wrap,
-.chatbot .block-label,
-.chatbot > .label-container {
+.chatbot.block > .block-label,
+.chatbot.block > label,
+.chatbot.block .label-wrap,
+.chatbot.block .block-label,
+.chatbot.block > .label-container {
   display: none !important;
 }
 
-.chatbot, .chatbot.block,
+.chatbot.block,
 [role="log"][aria-label="chatbot conversation"] {
   box-sizing: border-box !important;
+  height: 500px !important;
   min-height: 500px !important;
-  overflow: hidden !important;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
   border: 1px solid var(--twin-border) !important;
   border-radius: 28px !important;
   background: var(--twin-surface) !important;
@@ -156,10 +158,21 @@ footer, .built-with, .show-api, .api-docs {
   backdrop-filter: blur(18px);
 }
 
-.chatbot, .chatbot.block { padding: 20px !important; }
+.gradio-container .block.flex.auto-margin:has(> .wrapper > [role="log"][aria-label="chatbot conversation"]) {
+  height: 500px !important;
+  min-height: 500px !important;
+  overflow: visible !important;
+}
 
-.chatbot .placeholder,
-.chatbot .placeholder * {
+.gradio-container .wrapper:has(> [role="log"][aria-label="chatbot conversation"]) {
+  height: 500px !important;
+  min-height: 500px !important;
+}
+
+.chatbot.block { padding: 20px !important; }
+
+[role="log"] .placeholder,
+[role="log"] .placeholder * {
   color: var(--twin-muted) !important;
 }
 
@@ -173,9 +186,10 @@ footer, .built-with, .show-api, .api-docs {
   box-shadow: none !important;
 }
 
-.message-row .message,
-.message-row .message-bubble,
-.message-row .bubble {
+.message-row > .role > .message,
+.message-row > .message-bubble,
+.message-row > .bubble {
+  box-sizing: border-box !important;
   max-width: min(78%, 680px) !important;
   padding: 13px 17px !important;
   border: 1px solid var(--twin-border) !important;
@@ -187,15 +201,31 @@ footer, .built-with, .show-api, .api-docs {
   line-height: 1.65 !important;
 }
 
-.message-row.user-row .message,
-.message-row.user-row .message-bubble,
-.message-row.user-row .bubble,
-.message-row[data-role="user"] .message,
-.message-row[data-role="user"] .message-bubble {
+.message-row > .role > .message > .message {
+  box-sizing: border-box !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+.message-row.user-row > .role > .message,
+.message-row.user-row > .message-bubble,
+.message-row.user-row > .bubble,
+.message-row[data-role="user"] > .message {
   border-color: transparent !important;
   border-radius: 22px 22px 7px 22px !important;
   background: linear-gradient(135deg, var(--twin-blue), var(--twin-blue-deep)) !important;
   color: #ffffff !important;
+}
+
+.message-row .prose {
+  color: inherit !important;
+  font-size: 15px !important;
+  line-height: 1.65 !important;
 }
 
 .message-row .message p,
@@ -253,6 +283,45 @@ form[class*="input"] {
   border-color: transparent !important;
   background: transparent !important;
   box-shadow: none !important;
+}
+
+.gr-group:has(textarea) {
+  border-color: transparent !important;
+  background: transparent !important;
+}
+
+.gr-group:has(textarea) .block.padded {
+  padding: 0 !important;
+  background: transparent !important;
+}
+
+.input-container {
+  align-items: center !important;
+  gap: 8px !important;
+}
+
+.input-container textarea {
+  min-width: 0 !important;
+  flex: 1 1 0% !important;
+  border-color: transparent !important;
+  border-radius: 12px !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+.input-container textarea:focus {
+  border-color: var(--twin-blue) !important;
+  box-shadow: inset 0 0 0 1px var(--twin-blue) !important;
+}
+
+.input-container:focus-within textarea {
+  border-color: var(--twin-blue) !important;
+  box-shadow: inset 0 0 0 1px var(--twin-blue) !important;
+}
+
+.input-container .submit-button {
+  flex: 0 0 auto !important;
+  margin: 0 !important;
 }
 
 textarea, input[type="text"] {
@@ -341,7 +410,7 @@ button[variant="primary"] svg {
   display: grid !important;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
   gap: 14px !important;
-  margin-top: 20px !important;
+  margin: auto 0 !important;
   padding: 0 !important;
   background: transparent !important;
 }
@@ -379,7 +448,7 @@ button[variant="primary"] svg {
   color: var(--twin-blue-deep) !important;
 }
 
-.icon-button, .chatbot .icon-button {
+.icon-button, .chatbot.block .icon-button {
   min-height: 0 !important;
   align-self: auto !important;
   padding: 5px !important;
@@ -389,7 +458,7 @@ button[variant="primary"] svg {
   box-shadow: none !important;
 }
 
-.icon-button:hover, .chatbot .icon-button:hover {
+.icon-button:hover, .chatbot.block .icon-button:hover {
   color: var(--twin-blue) !important;
   box-shadow: none !important;
   transform: none;
@@ -416,14 +485,20 @@ button[variant="primary"] svg {
   .gradio-container h1 + p,
   .gradio-container h1 + .prose,
   .gradio-container .description { font-size: 14px !important; }
-  .chatbot, .chatbot.block,
+  .chatbot.block,
   [role="log"][aria-label="chatbot conversation"] {
+    height: 440px !important;
     min-height: 440px !important;
     border-radius: 22px !important;
   }
-  .message-row .message,
-  .message-row .message-bubble,
-  .message-row .bubble { max-width: 90% !important; padding: 11px 14px !important; }
+  .block.flex.auto-margin:has(> .wrapper > [role="log"][aria-label="chatbot conversation"]),
+  .wrapper:has(> [role="log"][aria-label="chatbot conversation"]) {
+    height: 440px !important;
+    min-height: 440px !important;
+  }
+  .message-row > .role > .message,
+  .message-row > .message-bubble,
+  .message-row > .bubble { max-width: 90% !important; padding: 11px 14px !important; }
   button { padding: 0 15px !important; }
 }
 
